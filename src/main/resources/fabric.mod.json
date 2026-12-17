@@ -3,38 +3,27 @@
 	"id": "cord-log",
 	"version": "${version}",
 	"name": "Cord Log",
-	"description": "Logs the cordinates of player",
+	"description": "Log, list and share your coordinates. Saves positions per world, logs where you died and shows a small coordinate HUD. Client-side only.",
 	"authors": [
 		"MongoMatto"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/Matti-exe/CordLog-Fabric-1.21",
+		"sources": "https://github.com/Matti-exe/CordLog-Fabric-1.21",
+		"issues": "https://github.com/Matti-exe/CordLog-Fabric-1.21/issues"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/cord-log/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
-		"main": [
-			"net.mongomatto.cordlog.CordLog"
-		],
-		"fabric-datagen": [
-			"net.mongomatto.cordlog.CordLogDataGenerator"
-		],
-		"client":[
+		"client": [
 			"net.mongomatto.cordlog.CordLogClient"
 		]
 	},
-	"mixins": [
-		"cord-log.mixins.json"
-	],
 	"depends": {
 		"fabricloader": ">=0.16.9",
-		"minecraft": "~1.21.3",
+		"minecraft": ">=1.21.2 <=1.21.3",
 		"java": ">=21",
 		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
 	}
 }

@@ -1,17 +1,17 @@
 package net.mongomatto.cordlog;
 
-import net.fabricmc.api.ModInitializer;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class CordLog implements ModInitializer {
+/**
+ * Shared constants for Cord Log.
+ * <p>
+ * Cord Log is a client-side mod: all of the actual setup happens in {@link CordLogClient}.
+ */
+public final class CordLog {
 	public static final String MOD_ID = "cord-log";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
-		LOGGER.info("Hello Fabric world!");
+	private CordLog() {
 	}
 }
-//VERY IMPORTANT COMMANT
