@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CordLog Map</title>
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="vendor/leaflet.css">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+	<div id="map" class="view"></div>
+	<div id="view3d" class="view" hidden>
+		<div id="view3d-loading" class="loading-pill" hidden>Loading terrain...</div>
+	</div>
+
+	<aside id="sidebar" class="panel">
+		<header class="brand">
+			<div class="logo" aria-hidden="true">
+				<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+			</div>
+			<div class="brand-text">
+				<h1>CordLog</h1>
+				<span id="server-status" class="muted">Connecting...</span>
+			</div>
+			<button id="sidebar-close" class="icon-button only-mobile" title="Hide panel" aria-label="Hide panel">
+				<svg class="stroke" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+			</button>
+		</header>
+
+		<section>
+			<label class="section-title" for="world-select">World</label>
+			<div id="world-tabs" class="world-tabs" role="tablist"></div>
+		</section>
+
+		<section>
+			<div class="section-title">Time range</div>
+			<div class="chips" id="range-chips">
+				<button data-range="today">Today</button>
+				<button data-range="yesterday">Yesterday</button>
+				<button data-range="7">7 days</button>
+				<button data-range="30">30 days</button>
+				<button data-range="custom">Custom</button>
+			</div>
+			<div id="custom-range" class="date-row" hidden>
+				<input type="date" id="date-from" aria-label="From">
+				<span class="muted">to</span>
+				<input type="date" id="date-to" aria-label="To">
+			</div>
+			<div id="range-summary" class="muted small"></div>
+		</section>
+
+		<section>
+			<div class="section-title">Show as</div>
+			<div class="segmented" id="mode-switch">
+				<button data-mode="paths" class="active">Paths</button>
+				<button data-mode="points">Points</button>
+				<button data-mode="heat">Heatmap</button>
+			</div>
+			<div class="section-title spaced">Color by</div>
+			<div class="segmented" id="color-switch">
+				<button data-color="player" class="active">Player</button>
+				<button data-color="height">Height (Y)</button>
+				<button data-color="time">Time</button>
+			</div>
+			<div id="legend" class="legend" hidden></div>
+			<label class="toggle"><input type="checkbox" id="toggle-live" checked><span></span>Players online now</label>
+			<label class="toggle"><input type="checkbox" id="toggle-terrain" checked><span></span>Terrain</label>
+			<label class="toggle"><input type="checkbox" id="toggle-spawn" checked><span></span>World spawn</label>
+		</section>
+
+		<section class="players-section">
+			<div class="section-title row">
+				<span>Players <span id="player-count" class="count"></span></span>
+				<span class="links"><button id="players-all" class="link">all</button><button id="players-none" class="link">none</button></span>
+			</div>
+			<input type="search" id="player-search" placeholder="Search players" hidden>
+			<ul id="player-list" class="player-list"></ul>
+			<div id="player-empty" class="empty muted" hidden>Nobody was logged in this world in this time range.</div>
+		</section>
+
+		<section id="player-detail" class="detail" hidden>
+			<div class="section-title row">
+				<span id="detail-name"></span>
+				<button id="detail-close" class="link">close</button>
+			</div>
+			<div class="stats" id="detail-stats"></div>
+			<div class="chart-title muted small">Height (Y) over time</div>
+			<canvas id="height-chart" height="110"></canvas>
+		</section>
+
+		<footer class="muted small">
+			<span id="footer-info"></span>
+		</footer>
+	</aside>
+
+	<button id="sidebar-open" class="panel icon-button floating only-mobile" title="Show panel" aria-label="Show panel">
+		<svg class="stroke" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+	</button>
+
+	<div id="topbar" class="panel">
+		<div class="segmented" id="view-switch" title="Switch between the flat map and the 2.5D terrain view">
+			<button data-view="2d" class="active">2D map</button>
+			<button data-view="3d">2.5D terrain</button>
+		</div>
+		<div id="options3d" class="options3d" hidden>
+			<label title="Size of the terrain area around the center">Area
+				<select id="area-size">
+					<option value="512">512</option>
+					<option value="1024" selected>1024</option>
+					<option value="2048">2048</option>
+					<option value="4096">4096</option>
+				</select>
+			</label>
+			<label title="Stretch heights so hills and caves stand out">Height
+				<input type="range" id="exaggeration" min="1" max="4" step="0.25" value="1.5">
+				<span id="exaggeration-value">1.5x</span>
+			</label>
+			<button id="reload3d" class="small-button" title="Load the terrain around the current center again">Reload</button>
+		</div>
+	</div>
+
+	<div id="coords" class="panel small mono" hidden></div>
+
+	<div id="timeline" class="panel">
+		<button id="play" class="icon-button" title="Play / pause (space)" aria-label="Play">
+			<svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+			<svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+		</button>
+		<div class="timeline-main">
+			<div class="timeline-labels">
+				<span id="time-start" class="muted small"></span>
+				<span id="time-current"></span>
+				<span id="time-end" class="muted small"></span>
+			</div>
+			<div class="slider-wrap">
+				<canvas id="activity"></canvas>
+				<input type="range" id="time-slider" min="0" max="1000" value="1000" step="1" aria-label="Time">
+			</div>
+		</div>
+		<div class="timeline-options">
+			<label title="How long the trail behind each player is">Trail
+				<select id="trail">
+					<option value="0" selected>Everything</option>
+					<option value="300">5 min</option>
+					<option value="1800">30 min</option>
+					<option value="3600">1 hour</option>
+					<option value="21600">6 hours</option>
+					<option value="86400">1 day</option>
+				</select>
+			</label>
+			<label title="Playback speed">Speed
+				<select id="speed">
+					<option value="60">1 min/s</option>
+					<option value="600" selected>10 min/s</option>
+					<option value="3600">1 h/s</option>
+					<option value="21600">6 h/s</option>
+				</select>
+			</label>
+		</div>
+	</div>
+
+	<div id="tooltip" class="tooltip" hidden></div>
+	<div id="toast" class="toast" hidden></div>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet-heat.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

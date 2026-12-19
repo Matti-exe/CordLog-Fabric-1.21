@@ -52,3 +52,11 @@ jar {
 		rename { "${it}_CordLog" }
 	}
 }
+
+// Runs the web map with made-up terrain and players, for working on the web app.
+tasks.register('runDevMap', JavaExec) {
+	group = 'application'
+	description = 'Starts the web map on http://localhost:8150 with made-up data'
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'net.mongomatto.cordlog.web.DevMapServer'
+}
