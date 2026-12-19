@@ -150,7 +150,7 @@ public final class PositionTracker {
 		}
 	}
 
-	static String dimensionOf(World world) {
+	public static String dimensionOf(World world) {
 		return switch (world.getEnvironment()) {
 			case NORMAL -> "overworld";
 			case NETHER -> "nether";

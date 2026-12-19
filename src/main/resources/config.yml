@@ -1,4 +1,4 @@
-# CordLog - logs the position of every online player.
+# CordLog - logs the position of every online player and shows it on a web map.
 # The files use the WAT format, so you can open them with the Player Tracker Decoder app:
 # https://github.com/AIP21/TrackerDecoderApp
 
@@ -28,3 +28,28 @@ delete-after-days: 0
 notify-players:
   enabled: false
   message: "<gray>Note: this server logs player positions for statistics.</gray>"
+
+# The web map: open http://<your server ip>:<port> in a browser to see where players have been,
+# on a map of your world. Works out of the box; nothing else to install.
+web:
+  enabled: true
+  # The port of the website. Your server host or router has to allow it, like the Minecraft port.
+  port: 8150
+  # Leave empty to listen on all network addresses. Use 127.0.0.1 to only allow this computer.
+  bind-address: ""
+  # Set a password to keep the map private. Any user name works, only the password is checked.
+  # Leave empty for no password.
+  password: ""
+  # Show where players are right now (refreshes every 2 seconds).
+  # Players with the cordlog.exempt permission are never shown.
+  show-live-players: true
+  render:
+    # Render the terrain of the area you look at when you zoom in on the map.
+    # Only chunks that already exist are drawn; the map never generates new terrain.
+    on-request: true
+    # Keep the terrain around online players up to date in the background.
+    around-players: true
+    # How far around players (and the world spawn) to render, in blocks.
+    radius: 256
+    # Re-render a part of the map when it is older than this many minutes and someone looks at it.
+    refresh-after-minutes: 30

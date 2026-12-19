@@ -2,14 +2,14 @@ name: CordLog
 version: '${version}'
 main: net.mongomatto.cordlog.CordLogPlugin
 api-version: '1.21'
-description: Logs the position of every player to text files you can visualize with the Player Tracker Decoder app (WAT format).
+description: Logs the position of every player and shows where they have been on a built-in web map (2D and 2.5D). Logs use the WAT format.
 author: MongoMatto
-website: https://github.com/Matti-exe/CordLog-Fabric-1.21
+website: https://github.com/Matti-exe/PlayerCordLogPlugin
 
 permissions:
   cordlog.admin:
     description: Use /cordlog to see the status and change settings.
     default: op
   cordlog.exempt:
-    description: Players with this permission are never logged.
+    description: Players with this permission are never logged and never shown on the web map.
     default: false
