@@ -1,0 +1,30 @@
+# CordLog - logs the position of every online player.
+# The files use the WAT format, so you can open them with the Player Tracker Decoder app:
+# https://github.com/AIP21/TrackerDecoderApp
+
+# Turn logging on or off. Can also be changed in game with /cordlog on and /cordlog off.
+enabled: true
+
+# How often positions are logged, in ticks. 20 ticks = 1 second, so 100 = every 5 seconds.
+# Minimum is 20. Can also be changed with /cordlog interval <ticks>.
+interval-ticks: 100
+
+# Folder for the log files, inside plugins/CordLog/.
+# One file per world and day, e.g. world-overworld-log-2026-12-19.txt
+log-folder: logs
+
+# Only log a player again after they moved to another block. Saves disk space on servers where
+# players stand still (AFK) a lot, but standing players no longer show up as hotspots.
+only-when-moved: false
+
+# Log players in spectator mode.
+log-spectators: true
+
+# Delete log files older than this many days. 0 = keep everything forever.
+delete-after-days: 0
+
+# Tell players on join that their position is logged.
+# The message uses MiniMessage formatting: https://docs.advntr.dev/minimessage/format.html
+notify-players:
+  enabled: false
+  message: "<gray>Note: this server logs player positions for statistics.</gray>"

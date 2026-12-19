@@ -1,53 +1,84 @@
-# Cord Log
+# CordLog
 
-A small **client-side** Fabric mod for Minecraft **1.21.3** (also works on 1.21.2) that logs your coordinates.
+A **Paper plugin** for Minecraft **1.21.11** that logs the position of every online player to
+text files. It is an updated, server-side take on the Fabric mod
+[WAT (Where are they?)](https://github.com/AIP21/WAT-mod) by AIP21 and writes the same file format,
+so you can open the logs with the
+[Player Tracker Decoder app](https://github.com/AIP21/TrackerDecoderApp) to see heatmaps, hotspots
+and the paths players take around your world.
 
-- Press a key (default **J**) to save your current position with dimension and time.
-- Your death position is saved automatically.
-- Positions are stored **per world / per server**, so every save and server has its own list.
-- A small HUD in the top-left corner shows your coordinates, facing direction and the
-  matching Nether / Overworld position (toggle with **H**).
-- Click any logged position in chat to copy its coordinates to the clipboard. Hover it to see
-  the dimension, the date and the Nether / Overworld conversion.
-
-Because it only runs on the client, it works on any server, including vanilla ones.
+Only player names and block positions are logged. Nothing is sent anywhere: the files stay on your
+server. Only use this on a server you run, or with the owner's permission.
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 1.21.3.
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) for 1.21.3 into your `mods` folder.
-3. Put `cord-log-<version>.jar` into your `mods` folder.
+1. Download `CordLog-<version>.jar` (or build it, see below).
+2. Put it into your server's `plugins` folder.
+3. Restart the server. The logs appear in `plugins/CordLog/logs/`.
 
-## Controls
+Needs Paper 1.21.11 (or a fork of it, e.g. Purpur) and Java 21.
 
-All keys can be changed in *Options → Controls → Key Binds → Cord Log*.
+## Log files
 
-| Key | Action |
-| --- | --- |
-| `J` | Log the current position |
-| `H` | Toggle the coordinate HUD |
-| *(unbound)* | Show the list of logged positions |
+One file per world and day, for example:
+
+```
+plugins/CordLog/logs/world-overworld-log-2026-12-19.txt
+plugins/CordLog/logs/world_nether-nether-log-2026-12-19.txt
+plugins/CordLog/logs/world_the_end-end-log-2026-12-19.txt
+```
+
+Each line is one player at one moment:
+
+```
+14:03:25; Steve; (-120, 64, 3500);
+```
+
+To look at the data, open the files in the Player Tracker Decoder app. Load the files of
+**one dimension at a time**, since the app draws everything it loads on one map.
 
 ## Commands
 
+All commands need the `cordlog.admin` permission (ops have it by default). `/wat` works as an alias.
+
 | Command | What it does |
 | --- | --- |
-| `/cordlog` | Show help |
-| `/cordlog save [name]` | Log your current position, optionally with a name |
-| `/cordlog list [page]` | List logged positions (newest first) |
-| `/cordlog remove <id>` | Delete one entry |
-| `/cordlog rename <id> <name>` | Rename an entry |
-| `/cordlog clear` | Delete all entries of the current world (asks for confirmation) |
-| `/cordlog hud` | Toggle the coordinate HUD |
-| `/cordlog deaths` | Toggle automatic death logging |
-| `/cordlog folder` | Open the folder containing the log files |
+| `/cordlog` or `/cordlog status` | Show whether logging is on, the interval, the folder and counters |
+| `/cordlog on` / `/cordlog off` | Turn logging on or off |
+| `/cordlog interval <ticks>` | Change how often positions are logged (20 ticks = 1 second, minimum 20) |
+| `/cordlog reload` | Reload `config.yml` |
 
-## Files
+## Permissions
 
-- `.minecraft/cordlog/<world>.json`: the logged positions, one file per singleplayer world
-  (`singleplayer_<folder>`) or server (`multiplayer_<address>`). Plain JSON, so you can read,
-  back up or share it.
-- `.minecraft/config/cord-log.json`: settings (`hudEnabled`, `logDeaths`).
+| Permission | Default | Meaning |
+| --- | --- | --- |
+| `cordlog.admin` | op | Use `/cordlog` |
+| `cordlog.exempt` | nobody | Players with this permission are never logged |
+
+## Config
+
+`plugins/CordLog/config.yml`:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `enabled` | `true` | Turn logging on or off |
+| `interval-ticks` | `100` | How often positions are logged, in ticks (100 = every 5 seconds) |
+| `log-folder` | `logs` | Folder for the log files inside `plugins/CordLog/` |
+| `only-when-moved` | `false` | Only log a player again after they moved to another block (saves space with AFK players) |
+| `log-spectators` | `true` | Also log players in spectator mode |
+| `delete-after-days` | `0` | Delete logs older than this many days (`0` = keep forever) |
+| `notify-players.enabled` | `false` | Show players a message on join that positions are logged |
+| `notify-players.message` | | The message, in [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format |
+
+## What's different from WAT
+
+- Runs on Paper/Spigot-style servers instead of needing Fabric.
+- Tracks every player in every world, including extra worlds (e.g. from Multiverse); each world
+  gets its own files.
+- Files are written on a background thread, so logging never lags the server.
+- In-game `/cordlog` command, exempt permission, AFK filter, automatic deletion of old logs and an
+  optional join notice.
+- Timestamps always include seconds.
 
 ## Building
 
@@ -57,8 +88,9 @@ Requires Java 21.
 ./gradlew build
 ```
 
-The mod jar ends up in `build/libs/`. Use `./gradlew runClient` to start a development client.
+The plugin jar ends up in `build/libs/`.
 
-## License
+## Credits and license
 
-CC0-1.0, see [LICENSE](LICENSE).
+The log format and the idea come from [WAT](https://github.com/AIP21/WAT-mod) by AIP21
+(MIT license). CordLog is its own code, released under CC0-1.0, see [LICENSE](LICENSE).
