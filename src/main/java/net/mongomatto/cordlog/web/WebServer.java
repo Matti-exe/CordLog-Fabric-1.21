@@ -102,6 +102,8 @@ public final class WebServer {
 			} else {
 				handleStatic(exchange, path);
 			}
+		} catch (ClientGoneException e) {
+			// The browser cancelled the request, e.g. a tile that scrolled out of view. Nothing to do.
 		} catch (Exception e) {
 			logger.log(Level.WARNING, "Web map request failed: " + exchange.getRequestURI(), e);
 			try {
@@ -231,15 +233,26 @@ public final class WebServer {
 			headers.set("Content-Encoding", "gzip");
 		}
 		boolean head = "HEAD".equals(exchange.getRequestMethod());
-		if (status == 204 || status == 304) {
-			exchange.sendResponseHeaders(status, -1);
-			return;
-		}
-		exchange.sendResponseHeaders(status, head ? -1 : body.length);
-		if (!head) {
-			try (OutputStream out = exchange.getResponseBody()) {
-				out.write(body);
+		try {
+			if (status == 204 || status == 304) {
+				exchange.sendResponseHeaders(status, -1);
+				return;
 			}
+			exchange.sendResponseHeaders(status, head ? -1 : body.length);
+			if (!head) {
+				try (OutputStream out = exchange.getResponseBody()) {
+					out.write(body);
+				}
+			}
+		} catch (IOException e) {
+			throw new ClientGoneException(e);
+		}
+	}
+
+	/** Writing the answer failed because the browser closed the connection. */
+	private static final class ClientGoneException extends IOException {
+		ClientGoneException(IOException cause) {
+			super(cause);
 		}
 	}
 

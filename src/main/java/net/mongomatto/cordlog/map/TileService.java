@@ -36,7 +36,8 @@ public final class TileService {
 		this.plugin = plugin;
 		this.store = store;
 		this.maxAgeMillis = TimeUnit.MINUTES.toMillis(Math.max(1, maxAgeMinutes));
-		this.queue = Executors.newFixedThreadPool(2, daemon("CordLog tile queue"));
+		// One tile at a time: each one loads up to 256 chunks, so this keeps the load on the server even.
+		this.queue = Executors.newSingleThreadExecutor(daemon("CordLog tile queue"));
 		this.worker = Executors.newFixedThreadPool(2, daemon("CordLog tile renderer"));
 		this.renderer = new TileRenderer(plugin, worker);
 	}

@@ -45,10 +45,9 @@ public final class TileRenderer {
 					for (int cx = 0; cx < CHUNKS; cx++) {
 						int chunkX = tileX * CHUNKS + cx;
 						int chunkZ = tileZ * CHUNKS + cz;
-						if (!world.isChunkGenerated(chunkX, chunkZ)) {
-							chunks.add(CompletableFuture.completedFuture(null));
-							continue;
-						}
+						// Never ask isChunkGenerated here: it reads the region file on the main thread
+						// and froze the server. With generate = false, Paper loads the chunk in the
+						// background and gives null if it was never generated.
 						chunks.add(world.getChunkAtAsync(chunkX, chunkZ, false)
 								.thenApply(TileRenderer::snapshot)
 								.exceptionally(error -> null));
