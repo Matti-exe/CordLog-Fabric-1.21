@@ -1,0 +1,57 @@
+{
+	"key.category.cord-log": "Cord Log",
+	"key.cord-log.log": "Aktuelle Position speichern",
+	"key.cord-log.toggle_hud": "Koordinaten-HUD umschalten",
+	"key.cord-log.list": "Gespeicherte Positionen anzeigen",
+
+	"cordlog.dimension.overworld": "Oberwelt",
+	"cordlog.dimension.the_nether": "Nether",
+	"cordlog.dimension.the_end": "Ende",
+
+	"cordlog.direction.north": "Norden (-Z)",
+	"cordlog.direction.south": "Süden (+Z)",
+	"cordlog.direction.east": "Osten (+X)",
+	"cordlog.direction.west": "Westen (-X)",
+
+	"cordlog.portal.nether": "Nether: %s / %s / %s",
+	"cordlog.portal.overworld": "Oberwelt: %s / %s / %s",
+
+	"cordlog.hud.position": "XYZ: %s / %s / %s",
+	"cordlog.hud.facing": "Richtung: %s",
+	"cordlog.hud.enabled": "Koordinaten-HUD aktiviert",
+	"cordlog.hud.disabled": "Koordinaten-HUD deaktiviert",
+
+	"cordlog.default_name.manual": "Punkt %s",
+	"cordlog.default_name.death": "Tod",
+
+	"cordlog.saved": "Gespeichert:",
+	"cordlog.saved_overlay": "Position gespeichert: %s %s %s",
+	"cordlog.death_logged": "Du bist hier gestorben:",
+	"cordlog.click_to_copy": "Klicken, um die Koordinaten zu kopieren",
+
+	"cordlog.list.empty": "In dieser Welt sind noch keine Positionen gespeichert. Drücke die Speichern-Taste oder nutze /cordlog save.",
+	"cordlog.list.title": "Gespeicherte Positionen in %s (Seite %s/%s):",
+	"cordlog.list.previous": "[< Zurück]",
+	"cordlog.list.next": "[Weiter >]",
+
+	"cordlog.removed": "Eintrag #%s gelöscht.",
+	"cordlog.renamed": "Eintrag #%s in \"%s\" umbenannt.",
+	"cordlog.clear.confirm": "Das löscht alle %s gespeicherten Positionen dieser Welt.",
+	"cordlog.clear.button": "[Zum Bestätigen klicken]",
+	"cordlog.cleared": "%s gespeicherte Positionen gelöscht.",
+	"cordlog.deaths.enabled": "Todespositionen werden automatisch gespeichert.",
+	"cordlog.deaths.disabled": "Todespositionen werden nicht mehr gespeichert.",
+
+	"cordlog.error.no_world": "Dafür musst du in einer Welt sein.",
+	"cordlog.error.no_entry": "Es gibt keinen Eintrag #%s.",
+
+	"cordlog.help.title": "Cord Log Befehle:",
+	"cordlog.help.save": "aktuelle Position speichern",
+	"cordlog.help.list": "gespeicherte Positionen anzeigen (anklicken zum Kopieren)",
+	"cordlog.help.remove": "einen Eintrag löschen",
+	"cordlog.help.rename": "einen Eintrag umbenennen",
+	"cordlog.help.clear": "alle Einträge dieser Welt löschen",
+	"cordlog.help.hud": "Koordinaten-HUD umschalten",
+	"cordlog.help.deaths": "automatisches Speichern von Todespunkten umschalten",
+	"cordlog.help.folder": "Ordner mit den Log-Dateien öffnen"
+}
